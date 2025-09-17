@@ -26,10 +26,10 @@ function App(props) {
 
   function toggleTaskCompleted(id) {
     const updatedTasks = tasks.map((task) => {
-      // if this task has the same ID as the edited task
+      
       if (id === task.id) {
-        // use object spread to make a new obkect
-        // whose `completed` prop has been inverted
+        
+        
         return { ...task, completed: !task.completed };
       }
       return task;
@@ -44,12 +44,12 @@ function App(props) {
 
   function editTask(id, newName) {
     const editedTaskList = tasks.map((task) => {
-      // if this task has the same ID as the edited task
+      
       if (id === task.id) {
-        // Copy the task and update its name
+        
         return { ...task, name: newName };
       }
-      // Return the original task if it's not the edited task
+      
       return task;
     });
     setTasks(editedTaskList);
@@ -97,7 +97,7 @@ function App(props) {
 
   return (
     <div className="todoapp stack-large">
-      <h1>TodoMatic</h1>
+  <h1>Todo App</h1>
       <Form addTask={addTask} />
       <div className="filters btn-group stack-exception">{filterList}</div>
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>

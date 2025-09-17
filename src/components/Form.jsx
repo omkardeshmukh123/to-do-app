@@ -3,11 +3,12 @@ import { useState } from "react";
 function Form(props) {
   const [name, setName] = useState('');
 
-  // NOTE: As written, this function has a bug: it doesn't prevent the user
-  // from submitting an empty form. This is left as an exercise for developers
-  // working through MDN's React tutorial.
+  
   function handleSubmit(event) {
     event.preventDefault();
+    if (name.trim() === "") {
+      return;
+    }
     props.addTask(name);
     setName("");
   }
